@@ -1,44 +1,38 @@
-# To-Do List Web App
+# To-Do List
 
-A simple web-based task management application built using HTML, CSS, and JavaScript. The project demonstrates complete CRUD functionality, DOM manipulation, event handling, and browser-based storage without using external frameworks.
-
----
-  
-### Tools and Technologies
-
-- JavaScript ES6+: Arrow functions, array methods, destructuring
-- DOM API: `querySelector`, `createElement`, `addEventListener`
-- Drag and Drop API: Native HTML5 drag-and-drop
-- localStorage API: Saving tasks directly in the browser
-- HTML5 and CSS3: User interface structure and styling
-- JavaScript `Date` object for date processing
-
----
-
-## Project Structure
-
-```text
-/ (root)
-├── index.html       - Main HTML file
-├── style.css        - Styling for the application
-└── app.js           - JavaScript logic for the app
-```
+A small to-do list app in plain HTML, CSS and JavaScript, built for a web technologies course in November 2025 by Vedh Chengappa and me. It has no framework, build step or backend; tasks are saved in the browser's `localStorage`.
 
 ## Features
 
-- Add new tasks
-- Mark tasks as complete or incomplete
-- Delete tasks
-- Clean and minimal user interface
-- Extendable for persistence, categorization, and advanced task controls
+- Add a task by typing it and pressing Enter, with a priority (high, medium, low) and a category (Work, Home, Personal)
+- Mark tasks complete with a checkbox, edit them inline (text, priority, category) or delete them
+- Filter by status (all, completed, uncompleted), priority or category
+- Reorder tasks by drag and drop (native HTML5 drag-and-drop)
+- Each task shows its creation date and time
+- Tasks and their order persist across page reloads
 
----
+## How it works
 
-## Usage
+All state is a single `tasks` array in `app.js`. Every change (add, toggle, edit, delete, reorder) updates the array, writes it to `localStorage` under the key `todolist`, and calls `render()`, which clears the list and rebuilds it from the array with the active filters applied.
 
-1. Enter a task in the input field.
-2. Click the "Add" button or press Enter.
-3. Click on a task to toggle its completion state.
-4. Click the delete option on a task to remove it.
+## Running it
 
+Open `index.html` in a browser. Nothing to install.
 
+## Project structure
+
+```text
+index.html   page layout, filter controls and new-task input
+style.css    styling, including the drag state and a layout for screens under 800px
+app.js       task state, localStorage persistence, rendering, filters, drag and drop, inline editing
+```
+
+## Next steps
+
+- Let users create their own categories.
+- Add due dates and sorting by priority or date.
+- Sync tasks across devices with a small backend.
+
+## Authors
+
+Vedh Chengappa and Mayank Thakre.
